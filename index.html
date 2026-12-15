@@ -1,0 +1,1631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tomasi Kororua — Creative Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0c10;
+      --surface: #14161d;
+      --surface-hover: #1c1f29;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-hover: rgba(255, 255, 255, 0.22);
+      --text: #f3f4f6;
+      --text-muted: #9ca3af;
+      --accent: #6366f1;
+      --accent-glow: rgba(99, 102, 241, 0.25);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(99, 102, 241, 0.12), transparent 35%),
+        radial-gradient(circle at 85% 30%, rgba(16, 185, 129, 0.08), transparent 35%);
+    }
+
+    .container {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header / Hero */
+    header {
+      padding: 52px 0 36px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    .status-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 10px #10b981;
+    }
+
+    .status-dot.syncing {
+      background: #f59e0b;
+      box-shadow: 0 0 10px #f59e0b;
+      animation: pulse 1s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+
+    .refresh-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(99, 102, 241, 0.14);
+      border: 1px solid rgba(99, 102, 241, 0.35);
+      color: #c7d2fe;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .refresh-btn:hover {
+      background: rgba(99, 102, 241, 0.26);
+      border-color: rgba(99, 102, 241, 0.6);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+
+    .refresh-btn svg {
+      width: 14px;
+      height: 14px;
+      transition: transform 0.5s ease;
+    }
+
+    .refresh-btn.spinning svg {
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Profile + Hero Grid */
+    .hero-main {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 36px;
+      flex-wrap: wrap;
+    }
+
+    .hero-copy {
+      flex: 1;
+      min-width: 280px;
+    }
+
+    .creator-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #a5b4fc;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-family: 'Instrument Serif', serif;
+      font-size: clamp(2.8rem, 6vw, 4.75rem);
+      font-weight: 400;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+
+    h1 span {
+      font-style: italic;
+      color: #a5b4fc;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      max-width: 620px;
+      margin-bottom: 22px;
+    }
+
+    .hero-social-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .linkedin-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: rgba(10, 102, 194, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #e0f2fe;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.22s ease;
+    }
+
+    .linkedin-btn:hover {
+      background: #0a66c2;
+      border-color: #0a66c2;
+      color: #fff;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px -8px rgba(10, 102, 194, 0.7);
+    }
+
+    .linkedin-btn svg {
+      width: 16px;
+      height: 16px;
+      fill: currentColor;
+    }
+
+    /* Profile Card on Right of Hero */
+    .profile-card {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 16px 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: 0 18px 40px -20px rgba(0, 0, 0, 0.8);
+      flex-shrink: 0;
+    }
+
+    .profile-avatar-wrap {
+      position: relative;
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, #6366f1, #10b981);
+      flex-shrink: 0;
+    }
+
+    .profile-avatar {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #1a1d26;
+      display: block;
+    }
+
+    .profile-fallback {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #1a1d26;
+      color: #a5b4fc;
+      font-family: 'Instrument Serif', serif;
+      font-size: 1.9rem;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .profile-details {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .profile-name {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: -0.01em;
+    }
+
+    .profile-role {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .profile-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 4px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #93c5fd;
+      text-decoration: none;
+    }
+
+    .profile-link:hover {
+      color: #fff;
+      text-decoration: underline;
+    }
+
+    /* Infinite Marquee Strip for Organisations Worked With (Names Only) */
+    .orgs-section {
+      margin-top: 32px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    .orgs-label {
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .marquee-viewport {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+      -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+      padding: 6px 0;
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      gap: 14px;
+      animation: marqueeLoop 36s linear infinite;
+    }
+
+    .marquee-viewport:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes marqueeLoop {
+      0% {
+        transform: translateX(0);
+      }
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    .org-name-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .org-name-pill::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #6366f1;
+      opacity: 0.7;
+    }
+
+    .org-name-pill:hover,
+    .org-name-pill.active {
+      background: var(--surface-hover);
+      border-color: rgba(165, 180, 252, 0.55);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+
+    .org-name-pill.active::before {
+      background: #10b981;
+      opacity: 1;
+    }
+
+    /* Sticky Controls: Search + Folder Filters */
+    .filter-section {
+      padding: 20px 0 12px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(11, 12, 16, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 6px 4px 16px;
+      width: 100%;
+      max-width: 420px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .search-box:focus-within {
+      border-color: rgba(165, 180, 252, 0.55);
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+    }
+
+    .search-box input {
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.88rem;
+      width: 100%;
+    }
+
+    .search-box input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-clear {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 4px 8px;
+      font-size: 0.85rem;
+      display: none;
+    }
+
+    .search-clear.visible {
+      display: inline-block;
+    }
+
+    .search-submit-btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 7px 16px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.2s ease;
+    }
+
+    .search-submit-btn:hover {
+      background: #4f46e5;
+    }
+
+    .results-summary {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* Horizontal Filter Tabs with Mouse-Wheel + Arrow Button Support */
+    .filter-bar-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tab-scroll-arrow {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      font-size: 0.9rem;
+      transition: all 0.2s ease;
+      user-select: none;
+    }
+
+    .tab-scroll-arrow:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-hover);
+    }
+
+    .filter-bar {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding: 4px 2px;
+      scroll-behavior: auto;
+      scrollbar-width: none;
+      flex: 1;
+    }
+
+    .filter-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filter-btn {
+      background: var(--surface);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    .filter-btn:hover {
+      color: var(--text);
+      border-color: var(--border-hover);
+      transform: translateY(-1px);
+    }
+
+    .filter-btn.active {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+      font-weight: 600;
+    }
+
+    .filter-count {
+      font-size: 0.74rem;
+      opacity: 0.75;
+    }
+
+    /* Masonry / Smart Bento Grid */
+    main {
+      padding: 24px 0 80px;
+    }
+
+    .portfolio-grid {
+      columns: 4 280px;
+      column-gap: 20px;
+    }
+
+    .card {
+      break-inside: avoid;
+      margin-bottom: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+                  border-color 0.35s ease,
+                  box-shadow 0.35s ease;
+      opacity: 0;
+      transform: translateY(24px);
+    }
+
+    .card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .card:hover {
+      border-color: var(--border-hover);
+      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7), 0 0 25px var(--accent-glow);
+    }
+
+    .card-media {
+      position: relative;
+      width: 100%;
+      background: #1a1d26;
+      overflow: hidden;
+      min-height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card-media img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .card:hover .card-media img {
+      transform: scale(1.04);
+    }
+
+    .file-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      background: rgba(11, 12, 16, 0.78);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #fff;
+    }
+
+    .file-badge.pdf {
+      color: #fca5a5;
+      border-color: rgba(248, 113, 113, 0.35);
+    }
+
+    .card-body {
+      padding: 16px 18px;
+    }
+
+    .card-category {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #a5b4fc;
+      margin-bottom: 4px;
+    }
+
+    .card-title {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    /* Loading Skeletons & States */
+    .skeleton {
+      height: 260px;
+      background: linear-gradient(90deg, #14161d 25%, #1d202b 50%, #14161d 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.5s infinite;
+      border-radius: var(--radius);
+      margin-bottom: 20px;
+      break-inside: avoid;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    .state-box {
+      text-align: center;
+      padding: 64px 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      max-width: 560px;
+      margin: 40px auto;
+    }
+
+    .state-box h3 {
+      margin-bottom: 8px;
+      font-size: 1.2rem;
+    }
+
+    .state-box p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    /* Behance-Style Project Popup Modal */
+    .behance-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 6, 9, 0.86);
+      backdrop-filter: blur(18px);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .behance-modal.open {
+      display: flex;
+      opacity: 1;
+    }
+
+    .behance-dialog {
+      width: 100%;
+      max-width: 1400px;
+      height: 90vh;
+      background: #0f1118;
+      border: 1px solid var(--border-hover);
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.85);
+    }
+
+    /* Top Client & Work Header Bar */
+    .behance-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 24px;
+      background: #141720;
+      border-bottom: 1px solid var(--border);
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .behance-client-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .client-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      letter-spacing: 0.03em;
+    }
+
+    .behance-client-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .behance-client-name {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.2;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .client-folder-pill {
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(99, 102, 241, 0.18);
+      border: 1px solid rgba(99, 102, 241, 0.35);
+      color: #a5b4fc;
+    }
+
+    .behance-work-title {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .behance-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-icon {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-icon:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-hover);
+    }
+
+    .btn-close-modal {
+      background: rgba(239, 68, 68, 0.14);
+      border-color: rgba(239, 68, 68, 0.35);
+      color: #fca5a5;
+    }
+
+    .btn-close-modal:hover {
+      background: rgba(239, 68, 68, 0.26);
+      color: #fff;
+    }
+
+    /* Split Body: Main Viewer Stage + Behance Right Sidebar */
+    .behance-body {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 330px;
+      overflow: hidden;
+    }
+
+    .behance-stage {
+      position: relative;
+      background: #090b0f;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 20px;
+    }
+
+    .behance-stage img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      border-radius: 8px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+    }
+
+    .behance-stage iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    /* Right Sidebar: All Related Works in Same Folder */
+    .behance-sidebar {
+      background: #13161f;
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .sidebar-header {
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .sidebar-header h3 {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--text-muted);
+    }
+
+    .sidebar-count {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #a5b4fc;
+      background: rgba(99, 102, 241, 0.14);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .sidebar-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .sidebar-list::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .sidebar-list::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+    }
+
+    .related-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-align: left;
+      color: var(--text);
+      transition: all 0.2s ease;
+    }
+
+    .related-item:hover {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: var(--border);
+    }
+
+    .related-item.active {
+      background: rgba(99, 102, 241, 0.16);
+      border-color: rgba(129, 140, 248, 0.65);
+    }
+
+    .related-thumb-wrap {
+      position: relative;
+      width: 72px;
+      height: 54px;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #1b1f2b;
+      flex-shrink: 0;
+    }
+
+    .related-thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .related-type-tag {
+      position: absolute;
+      bottom: 3px;
+      right: 3px;
+      font-size: 0.6rem;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: rgba(11, 12, 16, 0.85);
+      color: #fff;
+    }
+
+    .related-type-tag.pdf {
+      color: #fca5a5;
+    }
+
+    .related-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .related-title {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      line-height: 1.3;
+    }
+
+    .related-meta {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    @media (max-width: 900px) {
+      .behance-modal {
+        padding: 10px;
+      }
+      .behance-dialog {
+        height: 94vh;
+      }
+      .behance-body {
+        grid-template-columns: 1fr;
+        grid-template-rows: 1fr 220px;
+      }
+      .behance-sidebar {
+        border-left: none;
+        border-top: 1px solid var(--border);
+      }
+      .sidebar-list {
+        flex-direction: row;
+        overflow-x: auto;
+        overflow-y: hidden;
+      }
+      .related-item {
+        flex-direction: column;
+        width: 150px;
+        flex-shrink: 0;
+      }
+      .related-thumb-wrap {
+        width: 100%;
+        height: 82px;
+      }
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .footer-link {
+      color: #a5b4fc;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .footer-link:hover {
+      text-decoration: underline;
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <div class="status-row">
+        <div class="status-left">
+          <div class="badge">
+            <span class="status-dot" id="statusDot"></span>
+            <span id="syncStatus">Syncing with Google Drive...</span>
+          </div>
+          <button class="refresh-btn" id="refreshBtn" title="Fetch latest files from Google Drive">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 2v6h-6"></path>
+              <path d="M3 12a9 9 0 0 1 15-6.7L21 8"></path>
+              <path d="M3 22v-6h6"></path>
+              <path d="M21 12a9 9 0 0 1-15 6.7L3 16"></path>
+            </svg>
+            <span>Refresh Drive</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="hero-main">
+        <div class="hero-copy">
+          <div class="creator-eyebrow">Tomasi Kororua • Creative Portfolio</div>
+          <h1 id="siteTitle">Selected <span>Work & Brand</span> Archive</h1>
+          <p class="subtitle" id="siteSubtitle">
+            Client brand identities, logo systems, print layouts, and visual design deliverables—automatically updated from my studio archive.
+          </p>
+          <div class="hero-social-row">
+            <a class="linkedin-btn" href="https://www.linkedin.com/in/tomasi-kororua-2289b897/" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/>
+              </svg>
+              <span>Connect on LinkedIn</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Profile Card with Photo, Name, and LinkedIn -->
+        <aside class="profile-card">
+          <div class="profile-avatar-wrap">
+            <img
+              id="profilePhoto"
+              class="profile-avatar"
+              src="profile.jpg"
+              alt="Tomasi Kororua"
+              onerror="this.style.display='none'; document.getElementById('profileFallback').style.display='flex';"
+            />
+            <div id="profileFallback" class="profile-fallback">TK</div>
+          </div>
+          <div class="profile-details">
+            <div class="profile-name">Tomasi Kororua</div>
+            <div class="profile-role">Graphic & Visual Designer</div>
+            <a class="profile-link" href="https://www.linkedin.com/in/tomasi-kororua-2289b897/" target="_blank" rel="noopener noreferrer">
+              linkedin.com/in/tomasi-kororua ↗
+            </a>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Infinite Marquee of Organisations Worked With (Names Only) -->
+      <div class="orgs-section" id="orgsSection">
+        <div class="orgs-label">Organisations & Clients Worked With</div>
+        <div class="marquee-viewport">
+          <div class="marquee-track" id="marqueeTrack"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="filter-section">
+    <div class="container">
+      <div class="controls-row">
+        <form class="search-box" id="searchForm">
+          <input type="text" id="searchInput" placeholder="Search projects, clients, or file types (e.g. PDF, Logo)..." autocomplete="off" />
+          <button type="button" class="search-clear" id="searchClear" title="Clear search">✕</button>
+          <button type="submit" class="search-submit-btn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            Search
+          </button>
+        </form>
+        <div class="results-summary" id="resultsSummary">Loading archive...</div>
+      </div>
+
+      <div class="filter-bar-wrapper">
+        <button type="button" class="tab-scroll-arrow" id="tabsLeftBtn" title="Scroll tabs left">‹</button>
+        <div class="filter-bar" id="filterBar" title="Hover and use your mouse wheel to scroll tabs horizontally">
+          <button class="filter-btn active" data-category="All">All Work</button>
+        </div>
+        <button type="button" class="tab-scroll-arrow" id="tabsRightBtn" title="Scroll tabs right">›</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <div id="gridContainer" class="portfolio-grid">
+      <div class="skeleton" style="height: 280px;"></div>
+      <div class="skeleton" style="height: 220px;"></div>
+      <div class="skeleton" style="height: 320px;"></div>
+      <div class="skeleton" style="height: 250px;"></div>
+      <div class="skeleton" style="height: 290px;"></div>
+      <div class="skeleton" style="height: 230px;"></div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <p>© 2026 Tomasi Kororua • Powered by GitHub Pages & Google Drive API</p>
+      <a class="footer-link" href="https://www.linkedin.com/in/tomasi-kororua-2289b897/" target="_blank" rel="noopener noreferrer">
+        LinkedIn Profile ↗
+      </a>
+    </div>
+  </footer>
+
+  <!-- Behance-Style Split Popup Modal -->
+  <div class="behance-modal" id="behanceModal">
+    <div class="behance-dialog">
+      <!-- Top Bar: Client Name + Current File Title + Controls -->
+      <div class="behance-topbar">
+        <div class="behance-client-header">
+          <div class="client-avatar" id="modalClientAvatar">CL</div>
+          <div class="behance-client-info">
+            <div class="behance-client-name">
+              <span id="modalClientName">Client Name</span>
+              <span class="client-folder-pill">Client Folder</span>
+            </div>
+            <div class="behance-work-title" id="modalWorkTitle">Selected Work Title</div>
+          </div>
+        </div>
+        <div class="behance-actions">
+          <button class="btn-icon" id="prevBtn" title="Previous in folder (Left Arrow)">← Prev</button>
+          <button class="btn-icon" id="nextBtn" title="Next in folder (Right Arrow)">Next →</button>
+          <a class="btn-icon" id="driveLink" href="#" target="_blank" rel="noopener">Open in Drive ↗</a>
+          <button class="btn-icon btn-close-modal" id="closeBtn">✕ Close</button>
+        </div>
+      </div>
+
+      <!-- Split Body: Large Preview Stage + Clickable Folder Sidebar -->
+      <div class="behance-body">
+        <div class="behance-stage" id="modalStage"></div>
+        <aside class="behance-sidebar">
+          <div class="sidebar-header">
+            <h3 id="sidebarHeading">More in this folder</h3>
+            <span class="sidebar-count" id="sidebarCount">0 files</span>
+          </div>
+          <div class="sidebar-list" id="sidebarList"></div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const PORTFOLIO_CONFIG = {
+      apiKey: "AIzaSyCDkHdORUc0Z7Ch_DjiwWaWrmbGbo0R5C4",
+      rootFolderId: "1tmCQYjy88SzOz62sx2gHsxamkzkshzP2"
+    };
+
+    let allItems = [];
+    let filteredItems = [];
+    let folderSiblings = [];
+    let activeModalItemId = null;
+    let activeCategory = "All";
+    let searchQuery = "";
+
+    const gridContainer = document.getElementById("gridContainer");
+    const filterBar = document.getElementById("filterBar");
+    const marqueeTrack = document.getElementById("marqueeTrack");
+    const syncStatus = document.getElementById("syncStatus");
+    const statusDot = document.getElementById("statusDot");
+    const refreshBtn = document.getElementById("refreshBtn");
+    const searchInput = document.getElementById("searchInput");
+    const searchClear = document.getElementById("searchClear");
+    const resultsSummary = document.getElementById("resultsSummary");
+    const profilePhoto = document.getElementById("profilePhoto");
+    const profileFallback = document.getElementById("profileFallback");
+
+    // Horizontal scrolling on filter tabs via standard mouse wheel
+    filterBar.addEventListener("wheel", (e) => {
+      if (e.deltaY !== 0) {
+        e.preventDefault();
+        filterBar.scrollLeft += e.deltaY;
+      }
+    }, { passive: false });
+
+    document.getElementById("tabsLeftBtn").addEventListener("click", () => {
+      filterBar.scrollBy({ left: -260, behavior: "smooth" });
+    });
+    document.getElementById("tabsRightBtn").addEventListener("click", () => {
+      filterBar.scrollBy({ left: 260, behavior: "smooth" });
+    });
+
+    // Paginated Drive API fetch
+    async function driveFetchAll(query, fields = "nextPageToken,files(id,name,mimeType,thumbnailLink,webViewLink,createdTime)") {
+      let allFiles = [];
+      let pageToken = "";
+
+      do {
+        const tokenParam = pageToken ? `&pageToken=${encodeURIComponent(pageToken)}` : "";
+        const url = `https://www.googleapis.com/drive/v3/files?q=${encodeURIComponent(query)}&fields=${encodeURIComponent(fields)}&pageSize=1000&orderBy=name&key=${PORTFOLIO_CONFIG.apiKey}${tokenParam}`;
+        const res = await fetch(url, { cache: "no-store" });
+        if (!res.ok) {
+          const err = await res.json().catch(() => ({}));
+          throw new Error(err.error?.message || `HTTP ${res.status}`);
+        }
+        const data = await res.json();
+        if (data.files) allFiles = allFiles.concat(data.files);
+        pageToken = data.nextPageToken || "";
+      } while (pageToken);
+
+      return allFiles;
+    }
+
+    // Recursively scan a folder and any nested subfolders
+    async function scanFolderRecursive(folderId, topCategoryName) {
+      const children = await driveFetchAll(`'${folderId}' in parents and trashed = false`);
+      const collected = [];
+      const subFolders = [];
+
+      for (const file of children) {
+        if (file.mimeType === "application/vnd.google-apps.folder") {
+          subFolders.push(file);
+        } else if (isSupportedFile(file.mimeType)) {
+          collected.push(formatItem(file, topCategoryName));
+        }
+      }
+
+      if (subFolders.length > 0) {
+        const nestedResults = await Promise.all(
+          subFolders.map(sub => scanFolderRecursive(sub.id, topCategoryName))
+        );
+        nestedResults.forEach(arr => collected.push(...arr));
+      }
+
+      return collected;
+    }
+
+    async function loadPortfolio(isManualRefresh = false) {
+      try {
+        statusDot.classList.add("syncing");
+        refreshBtn.classList.add("spinning");
+        syncStatus.textContent = isManualRefresh ? "Refreshing from Google Drive..." : "Syncing with Google Drive...";
+
+        const rootChildren = await driveFetchAll(`'${PORTFOLIO_CONFIG.rootFolderId}' in parents and trashed = false`);
+        const folders = rootChildren.filter(f => f.mimeType === "application/vnd.google-apps.folder");
+        const looseFiles = rootChildren.filter(f => f.mimeType !== "application/vnd.google-apps.folder" && isSupportedFile(f.mimeType));
+
+        // Check if any file in the root folder is named "profile", "avatar", "headshot", or "tomasi" to auto-load photo from Drive
+        const driveProfilePic = looseFiles.find(f =>
+          f.mimeType.startsWith("image/") && /^(profile|avatar|headshot|tomasi)/i.test(f.name)
+        );
+        if (driveProfilePic) {
+          profilePhoto.src = `https://drive.google.com/thumbnail?id=${driveProfilePic.id}&sz=w400`;
+          profilePhoto.style.display = "block";
+          profileFallback.style.display = "none";
+        }
+
+        const portfolioLooseFiles = looseFiles.filter(f => f !== driveProfilePic);
+        const items = portfolioLooseFiles.map(file => formatItem(file, "Featured"));
+
+        const folderResults = await Promise.all(
+          folders.map(folder => scanFolderRecursive(folder.id, folder.name))
+        );
+        folderResults.forEach(arr => items.push(...arr));
+
+        allItems = items;
+
+        statusDot.classList.remove("syncing");
+        refreshBtn.classList.remove("spinning");
+        syncStatus.textContent = `Live • ${allItems.length} works across ${folders.length} folders`;
+
+        renderOrganisationsMarquee(folders);
+        renderFilters();
+        applyFilters();
+      } catch (err) {
+        console.error(err);
+        statusDot.classList.remove("syncing");
+        refreshBtn.classList.remove("spinning");
+        syncStatus.textContent = "Connection error";
+        gridContainer.className = "";
+        gridContainer.innerHTML = `
+          <div class="state-box">
+            <h3>Could not load Google Drive files</h3>
+            <p>${err.message}</p>
+            <p style="margin-top:12px;">Make sure your main <strong>Portfolio</strong> folder is shared as <em>"Anyone with the link can view"</em> and click <strong>Refresh Drive</strong>.</p>
+          </div>
+        `;
+      }
+    }
+
+    function isSupportedFile(mimeType) {
+      return mimeType.startsWith("image/") || mimeType === "application/pdf";
+    }
+
+    function formatItem(file, category) {
+      const isPdf = file.mimeType === "application/pdf";
+      const highResThumb = file.thumbnailLink
+        ? file.thumbnailLink.replace(/=s\d+/, "=s1000")
+        : `https://drive.google.com/thumbnail?id=${file.id}&sz=w1000`;
+
+      return {
+        id: file.id,
+        title: file.name.replace(/\.[^/.]+$/, "").replace(/[-_]/g, " "),
+        rawName: file.name,
+        category,
+        isPdf,
+        thumb: highResThumb,
+        smallThumb: file.thumbnailLink
+          ? file.thumbnailLink.replace(/=s\d+/, "=s300")
+          : `https://drive.google.com/thumbnail?id=${file.id}&sz=w300`,
+        fullImage: `https://drive.google.com/thumbnail?id=${file.id}&sz=w2000`,
+        previewUrl: `https://drive.google.com/file/d/${file.id}/preview`,
+        webViewLink: file.webViewLink || `https://drive.google.com/file/d/${file.id}/view`
+      };
+    }
+
+    // Infinite seamless loop of organisation names only
+    function renderOrganisationsMarquee(folders) {
+      const orgNames = folders
+        .map(f => f.name.trim())
+        .filter(name => !/^(client\s*)?logos?$/i.test(name))
+        .sort();
+
+      if (orgNames.length === 0) return;
+
+      const buildSet = () => orgNames.map(name => `
+        <button type="button" class="org-name-pill ${activeCategory === name ? 'active' : ''}" data-org-cat="${name}">
+          ${name}
+        </button>
+      `).join("");
+
+      marqueeTrack.innerHTML = buildSet() + buildSet();
+      const duration = Math.max(22, orgNames.length * 2.4);
+      marqueeTrack.style.animationDuration = `${duration}s`;
+
+      marqueeTrack.querySelectorAll(".org-name-pill").forEach(pill => {
+        pill.addEventListener("click", () => {
+          const chosen = pill.dataset.orgCat;
+          activeCategory = activeCategory === chosen ? "All" : chosen;
+          applyFilters();
+        });
+      });
+    }
+
+    function renderFilters() {
+      const counts = { All: allItems.length };
+      allItems.forEach(item => {
+        counts[item.category] = (counts[item.category] || 0) + 1;
+      });
+
+      const categories = ["All", ...Object.keys(counts).filter(c => c !== "All").sort()];
+      filterBar.innerHTML = categories.map(cat => `
+        <button class="filter-btn ${cat === activeCategory ? 'active' : ''}" data-category="${cat}">
+          ${cat} <span class="filter-count">${counts[cat]}</span>
+        </button>
+      `).join("");
+
+      filterBar.querySelectorAll(".filter-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeCategory = btn.dataset.category;
+          applyFilters();
+        });
+      });
+    }
+
+    function applyFilters() {
+      filterBar.querySelectorAll(".filter-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.category === activeCategory);
+      });
+
+      marqueeTrack.querySelectorAll(".org-name-pill").forEach(pill => {
+        pill.classList.toggle("active", pill.dataset.orgCat === activeCategory);
+      });
+
+      const q = searchQuery.trim().toLowerCase();
+      filteredItems = allItems.filter(item => {
+        const matchesCat = activeCategory === "All" || item.category === activeCategory;
+        if (!matchesCat) return false;
+        if (!q) return true;
+        const typeLabel = item.isPdf ? "pdf document" : "image img";
+        return (
+          item.title.toLowerCase().includes(q) ||
+          item.category.toLowerCase().includes(q) ||
+          item.rawName.toLowerCase().includes(q) ||
+          typeLabel.includes(q)
+        );
+      });
+
+      resultsSummary.textContent = `Showing ${filteredItems.length} of ${allItems.length} works`;
+      renderGrid();
+    }
+
+    function renderGrid() {
+      if (filteredItems.length === 0) {
+        gridContainer.className = "";
+        gridContainer.innerHTML = `
+          <div class="state-box">
+            <h3>No matching works found</h3>
+            <p>Try clearing your search filter or clicking <strong>Refresh Drive</strong> to sync newly added files.</p>
+          </div>
+        `;
+        return;
+      }
+
+      gridContainer.className = "portfolio-grid";
+      gridContainer.innerHTML = filteredItems.map((item, idx) => `
+        <article class="card" data-index="${idx}">
+          <div class="card-media">
+            <img src="${item.thumb}" alt="${item.title}" loading="lazy" />
+            <span class="file-badge ${item.isPdf ? 'pdf' : ''}">${item.isPdf ? 'PDF' : 'IMG'}</span>
+          </div>
+          <div class="card-body">
+            <div class="card-category">${item.category}</div>
+            <div class="card-title">${item.title}</div>
+          </div>
+        </article>
+      `).join("");
+
+      const cards = gridContainer.querySelectorAll(".card");
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry, i) => {
+          if (entry.isIntersecting) {
+            setTimeout(() => entry.target.classList.add("visible"), (i % 6) * 50);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.06 });
+
+      cards.forEach(card => {
+        observer.observe(card);
+
+        card.addEventListener("mousemove", (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          const y = (e.clientY - rect.top) / rect.height - 0.5;
+          card.style.transform = `perspective(900px) rotateY(${x * 5}deg) rotateX(${-y * 5}deg) translateY(-4px)`;
+        });
+
+        card.addEventListener("mouseleave", () => {
+          card.style.transform = "translateY(0)";
+        });
+
+        card.addEventListener("click", () => {
+          const clickedItem = filteredItems[Number(card.dataset.index)];
+          if (clickedItem) openBehanceModal(clickedItem);
+        });
+      });
+    }
+
+    // Search & Refresh Events
+    document.getElementById("searchForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      searchQuery = searchInput.value;
+      applyFilters();
+    });
+
+    searchInput.addEventListener("input", () => {
+      searchQuery = searchInput.value;
+      searchClear.classList.toggle("visible", searchQuery.length > 0);
+      applyFilters();
+    });
+
+    searchClear.addEventListener("click", () => {
+      searchInput.value = "";
+      searchQuery = "";
+      searchClear.classList.remove("visible");
+      applyFilters();
+    });
+
+    refreshBtn.addEventListener("click", () => loadPortfolio(true));
+
+    // Behance-Style Split Modal Logic
+    const behanceModal = document.getElementById("behanceModal");
+    const modalStage = document.getElementById("modalStage");
+    const modalClientName = document.getElementById("modalClientName");
+    const modalClientAvatar = document.getElementById("modalClientAvatar");
+    const modalWorkTitle = document.getElementById("modalWorkTitle");
+    const sidebarHeading = document.getElementById("sidebarHeading");
+    const sidebarCount = document.getElementById("sidebarCount");
+    const sidebarList = document.getElementById("sidebarList");
+    const driveLink = document.getElementById("driveLink");
+
+    function openBehanceModal(item) {
+      folderSiblings = allItems.filter(w => w.category === item.category);
+      renderSidebar(item.category);
+      selectModalItem(item);
+
+      behanceModal.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function renderSidebar(clientName) {
+      sidebarHeading.textContent = `${clientName} Folder`;
+      sidebarCount.textContent = `${folderSiblings.length} ${folderSiblings.length === 1 ? 'item' : 'items'}`;
+
+      sidebarList.innerHTML = folderSiblings.map(sib => `
+        <button type="button" class="related-item" data-item-id="${sib.id}">
+          <div class="related-thumb-wrap">
+            <img src="${sib.smallThumb}" alt="${sib.title}" loading="lazy" />
+            <span class="related-type-tag ${sib.isPdf ? 'pdf' : ''}">${sib.isPdf ? 'PDF' : 'IMG'}</span>
+          </div>
+          <div class="related-info">
+            <div class="related-title">${sib.title}</div>
+            <div class="related-meta">${sib.isPdf ? 'PDF Document' : 'Image Deliverable'}</div>
+          </div>
+        </button>
+      `).join("");
+
+      sidebarList.querySelectorAll(".related-item").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const target = folderSiblings.find(s => s.id === btn.dataset.itemId);
+          if (target) selectModalItem(target);
+        });
+      });
+    }
+
+    function selectModalItem(item) {
+      activeModalItemId = item.id;
+
+      modalClientName.textContent = item.category;
+      const initials = item.category
+        .split(/\s+/)
+        .map(w => w[0])
+        .join("")
+        .slice(0, 3)
+        .toUpperCase();
+      modalClientAvatar.textContent = initials || "CL";
+      modalWorkTitle.textContent = item.title;
+      driveLink.href = item.webViewLink;
+
+      if (item.isPdf) {
+        modalStage.innerHTML = `<iframe src="${item.previewUrl}" allow="autoplay"></iframe>`;
+      } else {
+        modalStage.innerHTML = `<img src="${item.fullImage}" alt="${item.title}" />`;
+      }
+
+      sidebarList.querySelectorAll(".related-item").forEach(btn => {
+        const isCurrent = btn.dataset.itemId === item.id;
+        btn.classList.toggle("active", isCurrent);
+        if (isCurrent) {
+          btn.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      });
+    }
+
+    function closeBehanceModal() {
+      behanceModal.classList.remove("open");
+      modalStage.innerHTML = "";
+      document.body.style.overflow = "";
+    }
+
+    behanceModal.addEventListener("click", (e) => {
+      if (e.target === behanceModal) closeBehanceModal();
+    });
+
+    document.getElementById("closeBtn").addEventListener("click", closeBehanceModal);
+
+    document.getElementById("prevBtn").addEventListener("click", () => {
+      if (folderSiblings.length === 0) return;
+      const idx = folderSiblings.findIndex(s => s.id === activeModalItemId);
+      const prevIdx = (idx - 1 + folderSiblings.length) % folderSiblings.length;
+      selectModalItem(folderSiblings[prevIdx]);
+    });
+
+    document.getElementById("nextBtn").addEventListener("click", () => {
+      if (folderSiblings.length === 0) return;
+      const idx = folderSiblings.findIndex(s => s.id === activeModalItemId);
+      const nextIdx = (idx + 1) % folderSiblings.length;
+      selectModalItem(folderSiblings[nextIdx]);
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (!behanceModal.classList.contains("open")) return;
+      if (e.key === "Escape") closeBehanceModal();
+      if (e.key === "ArrowLeft") document.getElementById("prevBtn").click();
+      if (e.key === "ArrowRight") document.getElementById("nextBtn").click();
+    });
+
+    loadPortfolio();
+  </script>
+</body>
+</html>

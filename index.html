@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tomasi — Creative Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0c10;
+      --surface: #14161d;
+      --surface-hover: #1c1f29;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-hover: rgba(255, 255, 255, 0.2);
+      --text: #f3f4f6;
+      --text-muted: #9ca3af;
+      --accent: #6366f1;
+      --accent-glow: rgba(99, 102, 241, 0.25);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(99, 102, 241, 0.12), transparent 35%),
+        radial-gradient(circle at 85% 30%, rgba(16, 185, 129, 0.08), transparent 35%);
+    }
+
+    .container {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header / Hero */
+    header {
+      padding: 64px 0 40px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 10px #10b981;
+    }
+
+    h1 {
+      font-family: 'Instrument Serif', serif;
+      font-size: clamp(2.8rem, 6vw, 4.75rem);
+      font-weight: 400;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+
+    h1 span {
+      font-style: italic;
+      color: #a5b4fc;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      max-width: 580px;
+    }
+
+    /* Filter Bar */
+    .filter-section {
+      padding: 28px 0 12px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(11, 12, 16, 0.82);
+      backdrop-filter: blur(14px);
+    }
+
+    .filter-bar {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 12px;
+      scrollbar-width: none;
+    }
+
+    .filter-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filter-btn {
+      background: var(--surface);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .filter-btn:hover {
+      color: var(--text);
+      border-color: var(--border-hover);
+      transform: translateY(-1px);
+    }
+
+    .filter-btn.active {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+      font-weight: 600;
+    }
+
+    .filter-count {
+      font-size: 0.75rem;
+      opacity: 0.7;
+    }
+
+    /* Masonry / Smart Bento Grid */
+    main {
+      padding: 24px 0 80px;
+    }
+
+    .portfolio-grid {
+      columns: 4 280px;
+      column-gap: 20px;
+    }
+
+    .card {
+      break-inside: avoid;
+      margin-bottom: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+                  border-color 0.35s ease,
+                  box-shadow 0.35s ease;
+      opacity: 0;
+      transform: translateY(24px);
+    }
+
+    .card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .card:hover {
+      border-color: var(--border-hover);
+      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7), 0 0 25px var(--accent-glow);
+    }
+
+    .card-media {
+      position: relative;
+      width: 100%;
+      background: #1a1d26;
+      overflow: hidden;
+      min-height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card-media img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .card:hover .card-media img {
+      transform: scale(1.04);
+    }
+
+    .file-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      background: rgba(11, 12, 16, 0.78);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #fff;
+    }
+
+    .file-badge.pdf {
+      color: #fca5a5;
+      border-color: rgba(248, 113, 113, 0.35);
+    }
+
+    .card-body {
+      padding: 16px 18px;
+    }
+
+    .card-category {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #a5b4fc;
+      margin-bottom: 4px;
+    }
+
+    .card-title {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    /* Loading Skeletons & States */
+    .skeleton {
+      height: 260px;
+      background: linear-gradient(90deg, #14161d 25%, #1d202b 50%, #14161d 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.5s infinite;
+      border-radius: var(--radius);
+      margin-bottom: 20px;
+      break-inside: avoid;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    .state-box {
+      text-align: center;
+      padding: 64px 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      max-width: 560px;
+      margin: 40px auto;
+    }
+
+    .state-box h3 {
+      margin-bottom: 8px;
+      font-size: 1.2rem;
+    }
+
+    .state-box p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 8, 11, 0.92);
+      backdrop-filter: blur(16px);
+      z-index: 100;
+      display: none;
+      flex-direction: column;
+      padding: 20px;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .lightbox.open {
+      display: flex;
+      opacity: 1;
+    }
+
+    .lightbox-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 16px;
+      gap: 16px;
+    }
+
+    .lightbox-meta h2 {
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    .lightbox-meta span {
+      font-size: 0.82rem;
+      color: #a5b4fc;
+    }
+
+    .lightbox-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-icon {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+
+    .btn-icon:hover {
+      background: var(--surface-hover);
+    }
+
+    .lightbox-stage {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+      border-radius: 12px;
+      background: #0f1117;
+      border: 1px solid var(--border);
+    }
+
+    .lightbox-stage img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .lightbox-stage iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <div class="hero-top">
+        <div>
+          <div class="badge">
+            <span class="status-dot"></span>
+            <span id="syncStatus">Syncing with Google Drive...</span>
+          </div>
+          <h1 id="siteTitle">Selected <span>Work & Brand</span> Archive</h1>
+          <p class="subtitle" id="siteSubtitle">
+            Client brand identities, logo systems, print layouts, and visual design deliverables—automatically updated from my studio archive.
+          </p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="filter-section">
+    <div class="container">
+      <div class="filter-bar" id="filterBar">
+        <button class="filter-btn active" data-category="All">All Work</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <div id="gridContainer" class="portfolio-grid">
+      <div class="skeleton" style="height: 280px;"></div>
+      <div class="skeleton" style="height: 220px;"></div>
+      <div class="skeleton" style="height: 320px;"></div>
+      <div class="skeleton" style="height: 250px;"></div>
+      <div class="skeleton" style="height: 290px;"></div>
+      <div class="skeleton" style="height: 230px;"></div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>Powered by GitHub Pages & Google Drive API • Auto-synced</p>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox">
+    <div class="lightbox-header">
+      <div class="lightbox-meta">
+        <span id="lbCategory">Category</span>
+        <h2 id="lbTitle">Project Title</h2>
+      </div>
+      <div class="lightbox-actions">
+        <button class="btn-icon" id="prevBtn" title="Previous (Left Arrow)">← Prev</button>
+        <button class="btn-icon" id="nextBtn" title="Next (Right Arrow)">Next →</button>
+        <a class="btn-icon" id="driveLink" href="#" target="_blank" rel="noopener">Open in Drive ↗</a>
+        <button class="btn-icon" id="closeBtn">✕ Close</button>
+      </div>
+    </div>
+    <div class="lightbox-stage" id="lbStage"></div>
+  </div>
+
+  <script>
+    const PORTFOLIO_CONFIG = {
+      apiKey: "AIzaSyCDkHdORUc0Z7Ch_DjiwWaWrmbGbo0R5C4",
+      rootFolderId: "1tmCQYjy88SzOz62sx2gHsxamkzkshzP2"
+    };
+
+    let allItems = [];
+    let filteredItems = [];
+    let activeCategory = "All";
+    let currentLightboxIndex = 0;
+
+    const gridContainer = document.getElementById("gridContainer");
+    const filterBar = document.getElementById("filterBar");
+    const syncStatus = document.getElementById("syncStatus");
+
+    async function driveFetch(query, fields = "files(id,name,mimeType,thumbnailLink,webViewLink,createdTime)") {
+      const url = `https://www.googleapis.com/drive/v3/files?q=${encodeURIComponent(query)}&fields=${encodeURIComponent(fields)}&pageSize=100&orderBy=name&key=${PORTFOLIO_CONFIG.apiKey}`;
+      const res = await fetch(url);
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        throw new Error(err.error?.message || `HTTP ${res.status}`);
+      }
+      return res.json();
+    }
+
+    async function loadPortfolio() {
+      try {
+        // 1. Fetch all subfolders (Clients, Logos, Branding, etc.) inside root folder
+        const folderData = await driveFetch(
+          `'${PORTFOLIO_CONFIG.rootFolderId}' in parents and mimeType = 'application/vnd.google-apps.folder' and trashed = false`,
+          "files(id,name)"
+        );
+        const folders = folderData.files || [];
+
+        // 2. Also fetch any loose files directly inside the root folder
+        const rootFilesData = await driveFetch(
+          `'${PORTFOLIO_CONFIG.rootFolderId}' in parents and mimeType != 'application/vnd.google-apps.folder' and trashed = false`
+        );
+
+        const items = [];
+        (rootFilesData.files || []).forEach(file => {
+          if (isSupportedFile(file.mimeType)) {
+            items.push(formatItem(file, "Featured"));
+          }
+        });
+
+        // 3. Fetch files inside each client/category subfolder in parallel
+        await Promise.all(
+          folders.map(async (folder) => {
+            const subData = await driveFetch(
+              `'${folder.id}' in parents and trashed = false`
+            );
+            (subData.files || []).forEach(file => {
+              if (isSupportedFile(file.mimeType)) {
+                items.push(formatItem(file, folder.name));
+              }
+            });
+          })
+        );
+
+        allItems = items;
+        syncStatus.textContent = `Live • ${allItems.length} works across ${folders.length} folders`;
+        renderFilters();
+        applyFilter("All");
+      } catch (err) {
+        console.error(err);
+        syncStatus.textContent = "Connection error";
+        gridContainer.className = "";
+        gridContainer.innerHTML = `
+          <div class="state-box">
+            <h3>Could not load Google Drive files</h3>
+            <p>${err.message}</p>
+            <p style="margin-top:12px;">Make sure your main <strong>Portfolio</strong> folder is shared as <em>"Anyone with the link can view"</em> and your API key allows your GitHub Pages domain.</p>
+          </div>
+        `;
+      }
+    }
+
+    function isSupportedFile(mimeType) {
+      return mimeType.startsWith("image/") || mimeType === "application/pdf";
+    }
+
+    function formatItem(file, category) {
+      const isPdf = file.mimeType === "application/pdf";
+      const highResThumb = file.thumbnailLink
+        ? file.thumbnailLink.replace(/=s\d+/, "=s1000")
+        : `https://drive.google.com/thumbnail?id=${file.id}&sz=w1000`;
+
+      return {
+        id: file.id,
+        title: file.name.replace(/\.[^/.]+$/, "").replace(/[-_]/g, " "),
+        rawName: file.name,
+        category,
+        isPdf,
+        thumb: highResThumb,
+        fullImage: `https://drive.google.com/thumbnail?id=${file.id}&sz=w2000`,
+        previewUrl: `https://drive.google.com/file/d/${file.id}/preview`,
+        webViewLink: file.webViewLink || `https://drive.google.com/file/d/${file.id}/view`
+      };
+    }
+
+    function renderFilters() {
+      const counts = { All: allItems.length };
+      allItems.forEach(item => {
+        counts[item.category] = (counts[item.category] || 0) + 1;
+      });
+
+      const categories = ["All", ...Object.keys(counts).filter(c => c !== "All").sort()];
+      filterBar.innerHTML = categories.map(cat => `
+        <button class="filter-btn ${cat === activeCategory ? 'active' : ''}" data-category="${cat}">
+          ${cat} <span class="filter-count">${counts[cat]}</span>
+        </button>
+      `).join("");
+
+      filterBar.querySelectorAll(".filter-btn").forEach(btn => {
+        btn.addEventListener("click", () => applyFilter(btn.dataset.category));
+      });
+    }
+
+    function applyFilter(category) {
+      activeCategory = category;
+      filterBar.querySelectorAll(".filter-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.category === category);
+      });
+
+      filteredItems = category === "All"
+        ? allItems
+        : allItems.filter(item => item.category === category);
+
+      renderGrid();
+    }
+
+    function renderGrid() {
+      if (filteredItems.length === 0) {
+        gridContainer.className = "";
+        gridContainer.innerHTML = `
+          <div class="state-box">
+            <h3>No images or PDFs found</h3>
+            <p>Upload PNG, JPG, or PDF files into your Google Drive folders and refresh this page.</p>
+          </div>
+        `;
+        return;
+      }
+
+      gridContainer.className = "portfolio-grid";
+      gridContainer.innerHTML = filteredItems.map((item, idx) => `
+        <article class="card" data-index="${idx}">
+          <div class="card-media">
+            <img src="${item.thumb}" alt="${item.title}" loading="lazy" />
+            <span class="file-badge ${item.isPdf ? 'pdf' : ''}">${item.isPdf ? 'PDF' : 'IMG'}</span>
+          </div>
+          <div class="card-body">
+            <div class="card-category">${item.category}</div>
+            <div class="card-title">${item.title}</div>
+          </div>
+        </article>
+      `).join("");
+
+      // Staggered scroll reveal & subtle 3D tilt
+      const cards = gridContainer.querySelectorAll(".card");
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry, i) => {
+          if (entry.isIntersecting) {
+            setTimeout(() => entry.target.classList.add("visible"), (i % 6) * 60);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+
+      cards.forEach(card => {
+        observer.observe(card);
+
+        card.addEventListener("mousemove", (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          const y = (e.clientY - rect.top) / rect.height - 0.5;
+          card.style.transform = `perspective(900px) rotateY(${x * 5}deg) rotateX(${-y * 5}deg) translateY(-4px)`;
+        });
+
+        card.addEventListener("mouseleave", () => {
+          card.style.transform = "translateY(0)";
+        });
+
+        card.addEventListener("click", () => openLightbox(Number(card.dataset.index)));
+      });
+    }
+
+    // Lightbox Logic
+    const lightbox = document.getElementById("lightbox");
+    const lbStage = document.getElementById("lbStage");
+    const lbTitle = document.getElementById("lbTitle");
+    const lbCategory = document.getElementById("lbCategory");
+    const driveLink = document.getElementById("driveLink");
+
+    function openLightbox(index) {
+      currentLightboxIndex = index;
+      const item = filteredItems[index];
+      if (!item) return;
+
+      lbCategory.textContent = item.category;
+      lbTitle.textContent = item.title;
+      driveLink.href = item.webViewLink;
+
+      if (item.isPdf) {
+        lbStage.innerHTML = `<iframe src="${item.previewUrl}" allow="autoplay"></iframe>`;
+      } else {
+        lbStage.innerHTML = `<img src="${item.fullImage}" alt="${item.title}" />`;
+      }
+
+      lightbox.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove("open");
+      lbStage.innerHTML = "";
+      document.body.style.overflow = "";
+    }
+
+    document.getElementById("closeBtn").addEventListener("click", closeLightbox);
+    document.getElementById("prevBtn").addEventListener("click", () => {
+      openLightbox((currentLightboxIndex - 1 + filteredItems.length) % filteredItems.length);
+    });
+    document.getElementById("nextBtn").addEventListener("click", () => {
+      openLightbox((currentLightboxIndex + 1) % filteredItems.length);
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (!lightbox.classList.contains("open")) return;
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowLeft") document.getElementById("prevBtn").click();
+      if (e.key === "ArrowRight") document.getElementById("nextBtn").click();
+    });
+
+    loadPortfolio();
+  </script>
+</body>
+</html>
